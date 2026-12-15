@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Отзыв о Бейс Телеком</title>
+<meta name="description" content="Расскажите анонимно, что вам не нравится в нашем интернете.">
+<meta name="theme-color" content="#0069B4">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Manrope;src:url(manrope-cyrillic.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Manrope;src:url(manrope-latin.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+20BD,U+2212}
+*{box-sizing:border-box;margin:0}
+:root{--blue:#0069B4;--ink:#10283A;--muted:#526878;--line:#C3D1DB;--soft:#EAF3FA;--bad:#B3261E}
+[hidden]{display:none!important}
+body{font:500 17px/1.5 Manrope,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-text-size-adjust:100%}
+header{background:var(--blue);color:#fff;padding:24px 20px 32px}
+.in{max-width:600px;margin:0 auto}
+header img{height:72px;display:block;margin-bottom:24px}
+h1{font-size:clamp(30px,8vw,44px);line-height:1.12;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+header p{margin-top:12px;max-width:34em}
+main.in{max-width:640px;padding:32px 20px 56px}
+fieldset{border:0;padding:0;min-width:0;margin-bottom:36px}
+legend,.label{display:block;padding:0;font-size:20px;line-height:1.3;font-weight:700;margin-bottom:12px}
+.hint{color:var(--muted);font-size:15px}
+.rate{display:grid;grid-template-columns:repeat(5,1fr);border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.rate label+label{border-left:1.5px solid var(--line)}
+.rate span{display:flex;align-items:center;justify-content:center;min-height:52px;padding:4px 2px;font-size:clamp(12px,3.5vw,16px);font-weight:600;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{display:flex;align-items:center;min-height:46px;padding:8px 16px;border:1.5px solid var(--line);border-radius:12px;font-weight:600;font-size:16px}
+label{cursor:pointer;position:relative}
+label input[type=radio],label input[type=checkbox]{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+@media(hover:hover){label:hover input:not(:checked)+span{background:var(--soft)}}
+input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+input:focus-visible+span{outline:3px solid var(--ink);outline-offset:-3px}
+textarea,input[type=tel]{width:100%;font:inherit;color:inherit;background:#fff;border:1.5px solid #7F95A4;border-radius:12px;padding:14px 16px}
+textarea{min-height:150px;resize:vertical;display:block}
+textarea:focus,input[type=tel]:focus{outline:3px solid var(--blue);outline-offset:-2px}
+::placeholder{color:#637988;opacity:1}
+.block{margin-bottom:36px}
+.block .hint{margin:-6px 0 12px}
+button{font:inherit;font-weight:700;font-size:18px;min-height:56px;padding:12px 32px;border:0;border-radius:12px;background:var(--blue);color:#fff;cursor:pointer;width:100%}
+button:hover{background:#00568F}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+button:disabled{background:#5D7C92;cursor:default}
+#err{color:var(--bad);font-weight:600;margin-bottom:16px}
+#err:empty{display:none}
+.trap{position:absolute;left:-9999px}
+#done h2{font-size:30px;line-height:1.2;font-weight:800;margin-bottom:12px}
+#done h2:focus{outline:0}
+#done button{margin-top:28px}
+@media(min-width:560px){button{width:auto}header{padding-top:36px;padding-bottom:44px}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <img src="logo.svg" alt="Бейс Телеком">
+  <h1>Что вам не нравится в нашем интернете?</h1>
+  <p>Пишите как есть. Отзыв анонимный: имя, адрес и номер договора мы не спрашиваем.</p>
+</div></header>
+
+<main class="in">
+<form id="form" novalidate>
+  <fieldset>
+    <legend>Как вам интернет в целом?</legend>
+    <div class="rate">
+      <label><input type="radio" name="rate" value="1 — Плохо"><span>Плохо</span></label>
+      <label><input type="radio" name="rate" value="2 — Так себе"><span>Так себе</span></label>
+      <label><input type="radio" name="rate" value="3 — Сойдёт"><span>Сойдёт</span></label>
+      <label><input type="radio" name="rate" value="4 — Хорошо"><span>Хорошо</span></label>
+      <label><input type="radio" name="rate" value="5 — Отлично"><span>Отлично</span></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Что не устраивает?</legend>
+    <div class="chips">
+      <label><input type="checkbox" name="topic" value="Низкая скорость"><span>Низкая скорость</span></label>
+      <label><input type="checkbox" name="topic" value="Интернет пропадает"><span>Интернет пропадает</span></label>
+      <label><input type="checkbox" name="topic" value="Плохой Wi-Fi дома"><span>Плохой Wi-Fi дома</span></label>
+      <label><input type="checkbox" name="topic" value="Долго чинят"><span>Долго чинят</span></label>
+      <label><input type="checkbox" name="topic" value="Трудно дозвониться"><span>Трудно дозвониться</span></label>
+      <label><input type="checkbox" name="topic" value="Как общаются сотрудники"><span>Как общаются сотрудники</span></label>
+      <label><input type="checkbox" name="topic" value="Цена"><span>Цена</span></label>
+      <label><input type="checkbox" name="topic" value="Оплата и личный кабинет"><span>Оплата и личный кабинет</span></label>
+    </div>
+  </fieldset>
+
+  <div class="block">
+    <label class="label" for="text">Расскажите подробнее</label>
+    <textarea id="text" maxlength="3000" placeholder="Например: по вечерам видео зависает"></textarea>
+  </div>
+
+  <div class="block">
+    <label class="label" for="phone">Номер телефона, если хотите</label>
+    <p class="hint" id="ph">Необязательно. Оставьте, если ждёте звонка по вашему отзыву. С номером отзыв уже не будет анонимным.</p>
+    <input id="phone" type="tel" inputmode="tel" autocomplete="off" maxlength="25" placeholder="8 900 000-00-00" aria-describedby="ph">
+  </div>
+
+  <div class="trap" aria-hidden="true"><input id="site" type="text" tabindex="-1" autocomplete="off"></div>
+  <p id="err" role="alert"></p>
+  <button id="send">Отправить отзыв</button>
+</form>
+
+<section id="done" hidden>
+  <h2 tabindex="-1">Спасибо, отзыв отправлен</h2>
+  <p id="doneText"></p>
+  <button type="button" id="again">Написать ещё один</button>
+</section>
+</main>
+
+<script src="config.js"></script>
+<script>
+const $ = id => document.getElementById(id), form = $("form"), err = $("err"), send = $("send");
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  err.textContent = "";
+  const rate = form.querySelector("[name=rate]:checked");
+  const topics = [...form.querySelectorAll("[name=topic]:checked")].map(x => x.value);
+  const text = $("text").value.trim(), phone = $("phone").value.trim();
+  if (!rate && !topics.length && !text) {
+    err.textContent = "Отзыв пока пустой. Выберите оценку или напишите пару слов.";
+    return;
+  }
+  const digits = phone.replace(/\D/g, "").length;
+  if (phone && (digits < 10 || digits > 15)) {
+    err.textContent = "Проверьте номер телефона или оставьте поле пустым.";
+    $("phone").focus();
+    return;
+  }
+  if (!window.SEND_URL) {
+    err.textContent = "Приём отзывов ещё не подключён.";
+    return;
+  }
+  send.disabled = true;
+  send.textContent = "Отправляем…";
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 30000);
+  try {
+    // Обычный текст вместо JSON-заголовка: иначе Google не примет запрос с другого сайта
+    const r = await fetch(window.SEND_URL, {
+      method: "POST", signal: stop.signal,
+      body: JSON.stringify({ rate: rate ? rate.value : "", topics, text, phone, site: $("site").value })
+    });
+    const answer = await r.json();
+    if (!answer.ok) throw new Error("not saved");
+    $("doneText").textContent = phone
+      ? "Мы прочитаем его и сможем позвонить вам по оставленному номеру."
+      : "Мы прочитаем его. Кто его написал, мы не знаем.";
+    form.reset();
+    form.hidden = true;
+    $("done").hidden = false;
+    scrollTo(0, 0);
+    $("done").querySelector("h2").focus({ preventScroll: true });
+  } catch (_) {
+    err.textContent = "Не получилось отправить. Проверьте интернет и нажмите ещё раз, текст сохранился.";
+  } finally {
+    clearTimeout(timer);
+    send.disabled = false;
+    send.textContent = "Отправить отзыв";
+  }
+});
+$("again").addEventListener("click", () => { $("done").hidden = true; form.hidden = false; scrollTo(0, 0); });
+</script>
+</body>
+</html>
